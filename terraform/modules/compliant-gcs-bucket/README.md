@@ -1,0 +1,3 @@
+# Compliant GCS Bucket Module
+
+This reusable Terraform module implements a standardized security baseline for Google Cloud Storage. It supports NIST SP 800-53 controls SC-12 (cryptographic key management), SC-13 (cryptographic protection), SC-28 (protection of information at rest), AU-11 (audit record retention), CM-6 (configuration settings), and AC-3 (access enforcement). The module enforces customer-managed encryption, 90-day key rotation, public access prevention, uniform bucket-level access, retention requirements, and mandatory compliance labels. It also generates machine-readable compliance evidence for automated control validation.
