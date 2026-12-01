@@ -1,0 +1,37 @@
+[
+[
+	{
+		"filename": "/tmp/cgep-broken.jvLm9l/plan.json",
+		"namespace": "compliance.sc28_aws",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "[SC-28] aws_s3_bucket.log: aws_s3_bucket has no matching aws_s3_bucket_server_side_encryption_configuration. Remediation: add one referencing this bucket.",
+				"metadata": {
+					"query": "data.compliance.sc28_aws.deny"
+				}
+			}
+		]
+	}
+],[
+	{
+		"filename": "/tmp/cgep-broken.jvLm9l/plan.json",
+		"namespace": "compliance.ac3_aws",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "[AC-3] aws_s3_bucket.log: missing or incomplete aws_s3_bucket_public_access_block. All four flags must be true.",
+				"metadata": {
+					"query": "data.compliance.ac3_aws.deny"
+				}
+			}
+		]
+	}
+],[
+	{
+		"filename": "/tmp/cgep-broken.jvLm9l/plan.json",
+		"namespace": "compliance.cm6_aws",
+		"successes": 1
+	}
+]
+]
