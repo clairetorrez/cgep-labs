@@ -1,5 +1,3 @@
-
-# terraform/primitives/compliant-s3/main.tf
 terraform {
   required_version = ">= 1.6"
   required_providers {
@@ -36,27 +34,22 @@ locals {
 resource "aws_s3_bucket" "primary" {
   bucket = local.primary_name
 }
-# terraform/primitives/compliant-s3/main.tf (continued)
 
-# SC-28: Protection of information at rest.
-# AES-256 keeps this lab simple. The commented block below shows how you'd
-# switch to KMS-managed keys, covered in a later lab.
+# SC-28: Protect primary bucket objects with a customer-managed KMS key.
+resource "aws_kms_key" "bucket" {
+  description         = "Encrypts objects in the primary S3 bucket"
+  enable_key_rotation = true
+}
+
 resource "aws_s3_bucket_server_side_encryption_configuration" "primary" {
   bucket = aws_s3_bucket.primary.id
+
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.bucket.arn
     }
   }
-
-  # KMS teaser:
-  # rule {
-  #   apply_server_side_encryption_by_default {
-  #     sse_algorithm     = "aws:kms"
-  #     kms_master_key_id = aws_kms_key.bucket.arn
-  #   }
-  #   bucket_key_enabled = true
-  # }
 }
 
 # CM-6: Versioning preserves prior object states for recovery and audit.
@@ -75,7 +68,6 @@ resource "aws_s3_bucket_public_access_block" "primary" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
-# terraform/primitives/compliant-s3/main.tf (continued)
 
 # AU-3 / AU-6: Content of audit records + audit review.
 resource "aws_s3_bucket" "log" {
@@ -98,7 +90,9 @@ resource "aws_s3_bucket_acl" "log" {
 resource "aws_s3_bucket_server_side_encryption_configuration" "log" {
   bucket = aws_s3_bucket.log.id
   rule {
-    apply_server_side_encryption_by_default { sse_algorithm = "AES256" }
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
   }
 }
 
