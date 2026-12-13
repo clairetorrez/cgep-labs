@@ -7,7 +7,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "us-east-1"
+  region = "us-east-2"
 
   # CM-6: Configuration settings, required compliance tags applied to every
   # taggable resource by default. Removes the chance of forgetting them.
