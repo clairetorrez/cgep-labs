@@ -19,4 +19,4 @@ Security Hub findings are collected in JSON format and stored in `evidence/lab-5
 
 ## Results
 
-Security Hub was enabled and subscribed to compliance standards. Initial verification identified a missing AWS Config recorder. Findings collection remains pending.
+Successfully deployed CloudTrail and Security Hub using Terraform and collected 15 security findings as machine-readable compliance evidence. AWS Config was omitted as permitted by the lab. All nine Terraform-managed resources were destroyed, and Security Hub was disabled following evidence collection.
